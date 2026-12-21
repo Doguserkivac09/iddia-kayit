@@ -1,0 +1,190 @@
+# İleriye dönük kayıt koşusu (uygulama deposu spec 2026-12-21-ileriye-donuk-kayit §2.2). İki iş:
+#  hesapla: yalnız okuma; uygulama kodu + npm; aday dosyaları artifact olarak verir. Yazma izni YOK.
+#  yaz:     uygulama kodu ve npm YOK; bağımsız doğrulayıcı adayı denetler, tanıklar, damgalar, push eder.
+# Log kuralı: komutların stderr'i dosyaya gider ve loga basılmaz; stdout yalnız sayılar ve sabit hata kodları.
+# Kapı (C1b): depo değişkeni `KAYIT_ACIK` 'true' değilse her koşu (schedule dahil) KURU koşar: çeker, hesaplar, sayıları basar;
+# dosya, artifact ve kayıt yazmaz. Kuru günler geçince sahip Settings → Variables'ta `KAYIT_ACIK=true` yapar.
+name: kaydet
+
+on:
+  schedule:
+    - cron: '17 3,15 * * *'
+  workflow_dispatch:
+    inputs:
+      kuru:
+        description: 'Kuru koşu (C1b): çek, hesapla, dosya ve artifact yazma'
+        type: boolean
+        default: false
+
+concurrency:
+  group: kaydet
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  hesapla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      aday: ${{ steps.uret.outputs.aday }}
+    steps:
+      - name: Koşu koşulu
+        id: kosul
+        run: |
+          if [ "$GITHUB_RUN_ATTEMPT" != "1" ] || { [ "$GITHUB_EVENT_NAME" != "schedule" ] && [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ]; }; then
+            echo "E-KOSU"; echo "devam=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "devam=1" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Kayıt deposu
+        if: steps.kosul.outputs.devam == '1'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: kayit
+          persist-credentials: false
+      - name: Uygulama deposu (yalnız okuma anahtarı)
+        if: steps.kosul.outputs.devam == '1'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Doguserkivac09/iddia-analiz
+          ref: main
+          path: uygulama
+          ssh-key: ${{ secrets.UYGULAMA_OKUMA_ANAHTARI }}
+          persist-credentials: false
+      - if: steps.kosul.outputs.devam == '1'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.5'
+      - name: Bağımlılıklar (kurulum betikleri çalışmaz)
+        if: steps.kosul.outputs.devam == '1'
+        working-directory: uygulama
+        run: npm ci --ignore-scripts --no-audit --no-fund --silent 2>>"$RUNNER_TEMP/hata.log" || { echo "E-NPM"; exit 1; }
+      - name: Aday üret
+        id: uret
+        if: steps.kosul.outputs.devam == '1'
+        working-directory: uygulama
+        env:
+          KURU: ${{ inputs.kuru && '1' || '0' }}
+          KAYIT_ACIK: ${{ vars.KAYIT_ACIK }}
+        run: |
+          export KOD_SHA="$(git rev-parse HEAD 2>>"$RUNNER_TEMP/hata.log")"
+          if [ "$KAYIT_ACIK" != "true" ]; then echo "kayit_kapali=1"; KURU=1; fi
+          if [ "$KURU" = "1" ]; then
+            node --import tsx scripts/pazar-kaydet.ts --kuru 2>>"$RUNNER_TEMP/hata.log" || { echo "E-HESAPLA"; exit 1; }
+            echo "aday=0" >> "$GITHUB_OUTPUT"
+          else
+            node --import tsx scripts/pazar-kaydet.ts --kayit ../kayit --cikti ../aday 2>>"$RUNNER_TEMP/hata.log" || { echo "E-HESAPLA"; exit 1; }
+            if [ -d ../aday ]; then echo "aday=1" >> "$GITHUB_OUTPUT"; else echo "aday=0" >> "$GITHUB_OUTPUT"; fi
+          fi
+      - name: Aday artifact
+        if: steps.uret.outputs.aday == '1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aday
+          path: aday/
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: false
+
+  yaz:
+    needs: hesapla
+    # Ö-3: "Re-run failed jobs" önceki denemenin çıktısını ve artifact'ını yeniden kullanır; deneme koşulu burada da denetlenir.
+    if: needs.hesapla.outputs.aday == '1' && github.run_attempt == '1' && vars.KAYIT_ACIK == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      issues: write
+      actions: read
+    steps:
+      - name: Koşu koşulu (ilk deneme)
+        run: '[ "$GITHUB_RUN_ATTEMPT" = "1" ] || { echo "E-KOSU"; exit 1; }'
+      - name: Kayıt deposu
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: kayit
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.5'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: OTS istemcisi (sürüm + hash sabit)
+        run: |
+          python -m pip install --quiet --require-hashes --only-binary=:all: --no-deps -r kayit/requirements.txt 2>>"$RUNNER_TEMP/hata.log" || { echo "E-PIP"; exit 1; }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aday
+          path: aday
+      - name: Koşu başlangıcı (sunucu saati; koşu bağı için)
+        id: bas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          b="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq '.run_started_at' 2>>"$RUNNER_TEMP/hata.log")"
+          echo "$b" | grep -qE '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$' || { echo "E-KOSU-API"; exit 1; }
+          echo "baslangic=$b" >> "$GITHUB_OUTPUT"
+      - name: Adayı doğrula (bağımsız doğrulayıcı; yeni satırlar bu koşuya bağlı)
+        env:
+          BASLANGIC: ${{ steps.bas.outputs.baslangic }}
+        run: node kayit/dogrula/dogrula.mjs aday kayit aday "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$BASLANGIC" 2>>"$RUNNER_TEMP/hata.log"
+      - name: Adayı kayda koy
+        run: |
+          for f in pazar/hesaplar.jsonl pazar/sonuclar.jsonl pazar/fark.jsonl pazar/hukmen.jsonl pazar/tanik.jsonl pazar/olaylar.jsonl gunun/listeler.jsonl gunun/liste-ozet-v1.json ozet-v1.json rapor/bakis-1.md; do
+            if [ -f "aday/$f" ]; then mkdir -p "kayit/$(dirname "$f")"; cp "aday/$f" "kayit/$f"; fi
+          done
+      - name: Tanık, kontrol durumu, damga dosyası
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node kayit/dogrula/yaz.mjs kayit 2>>"$RUNNER_TEMP/hata.log"
+      - name: Bütün kaydı doğrula
+        run: node kayit/dogrula/dogrula.mjs kontrol kayit 2>>"$RUNNER_TEMP/hata.log"
+      - name: OTS damgası
+        working-directory: kayit
+        run: |
+          ots stamp "damga/${GITHUB_RUN_ID}.json" >/dev/null 2>>"$RUNNER_TEMP/hata.log" || echo "E-OTS-STAMP"
+          for f in damga/*.ots; do ots upgrade "$f" >/dev/null 2>>"$RUNNER_TEMP/hata.log" || true; done
+          rm -f damga/*.bak
+      - name: Commit ve push (rebase yok; belirteç yalnız bu komutta)
+        working-directory: kayit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "iddia-kayit"
+          git config user.email "iddia-kayit@users.noreply.github.com"
+          git add -A 2>>"$RUNNER_TEMP/hata.log"
+          git commit --quiet -m "kayit: ${GITHUB_RUN_ID}" >/dev/null 2>>"$RUNNER_TEMP/hata.log"
+          yetki="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$yetki"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $yetki" push --quiet origin HEAD:main 2>>"$RUNNER_TEMP/hata.log" || { echo "E-PUSH"; exit 1; }
+      - name: Hata bildirimi (açık Issue varsa ona yorum; tekil başlık)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASLIK: kaydet kırmızı
+        run: |
+          govde="Koşu ${GITHUB_RUN_ID} yaz işi başarısız. Ayrıntı koşu logundaki sabit kodda."
+          no="$(gh issue list --repo "$GITHUB_REPOSITORY" --app github-actions --state open --limit 100 --json number,title --jq 'map(select(.title == $ENV.BASLIK))[0].number // empty' 2>/dev/null)"
+          if [ -n "$no" ]; then gh issue comment "$no" --repo "$GITHUB_REPOSITORY" --body "$govde" >/dev/null 2>&1 || true
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$BASLIK" --body "$govde" >/dev/null 2>&1 || true; fi
+
+  bildir:
+    needs: hesapla
+    if: failure()
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Hata bildirimi (açık Issue varsa ona yorum; tekil başlık)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASLIK: kaydet kırmızı
+        run: |
+          govde="Koşu ${GITHUB_RUN_ID} hesapla işi başarısız. Ayrıntı koşu logundaki sabit kodda."
+          no="$(gh issue list --repo "$GITHUB_REPOSITORY" --app github-actions --state open --limit 100 --json number,title --jq 'map(select(.title == $ENV.BASLIK))[0].number // empty' 2>/dev/null)"
+          if [ -n "$no" ]; then gh issue comment "$no" --repo "$GITHUB_REPOSITORY" --body "$govde" >/dev/null 2>&1 || true
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$BASLIK" --body "$govde" >/dev/null 2>&1 || true; fi
