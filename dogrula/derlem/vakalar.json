@@ -1,0 +1,1241 @@
+[
+ {
+  "ad": "yesil-tek-aday",
+  "taban": "tek",
+  "kip": "aday",
+  "v3": false,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yesil-tek-kontrol",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yesil-esli-aday",
+  "taban": "esli",
+  "kip": "aday",
+  "v3": true,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yesil-esli-kontrol",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yesil-acilis-muhuru-tabloyla-ayni",
+  "taban": "tek",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "muhur_zamani": "2027-01-06T03:17:00Z"
+   }
+  },
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 1,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "secenek_sayisi": "18",
+      "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "olcum_izi": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "muhur_zamani": "2027-01-06T03:17:00Z",
+      "ek_md_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "ek_json_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "dd_json_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "olcum_blob": "1111111111111111111111111111111111111111",
+      "bakis_blob": "2222222222222222222222222222222222222222",
+      "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dogrulayici_sha256": {
+       "dogrula.mjs": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+     }
+    }
+   }
+  ],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yesil-tek-kuru-hazirlik",
+  "taban": "tek",
+  "kip": "kontrol",
+  "kuru": true,
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "asama": "hazirlik"
+   }
+  },
+  "v3": false,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yabanci-run-id",
+  "taban": "tek",
+  "kip": "aday",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "ekle",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "govde": {
+     "surum": "pazar-yuzdesi-v2-gol",
+     "tur": "hesap",
+     "mac_id": "999999",
+     "lig": "eng.1",
+     "ev_id": "1",
+     "dep_id": "16",
+     "baslama_planli": "2027-02-15T03:20:00Z",
+     "kayit_zamani": "2027-02-11T02:16:00Z",
+     "run_id": "1802312220",
+     "hesap": [
+      "0.560746",
+      "0.194489",
+      "0.244764",
+      "0.722753",
+      "0.277247",
+      "0.559420",
+      "0.440580",
+      "0.372422",
+      "0.627578",
+      "0.618788",
+      "0.381212",
+      "0.434520",
+      "0.309155",
+      "0.256325",
+      "0.810961",
+      "0.189039",
+      "0.392404",
+      "0.607596"
+     ],
+     "ortalama": [
+      "0.650000",
+      "0.150000",
+      "0.200000",
+      "0.650000",
+      "0.350000",
+      "0.550000",
+      "0.450000",
+      "0.400000",
+      "0.600000",
+      "0.650000",
+      "0.350000",
+      "0.500000",
+      "0.250000",
+      "0.250000",
+      "0.850000",
+      "0.150000",
+      "0.350000",
+      "0.650000"
+     ],
+     "poisson": [
+      "0.471492",
+      "0.238979",
+      "0.289529",
+      "0.795507",
+      "0.204493",
+      "0.568839",
+      "0.431161",
+      "0.344844",
+      "0.655156",
+      "0.587577",
+      "0.412423",
+      "0.369040",
+      "0.368310",
+      "0.262650",
+      "0.771922",
+      "0.228078",
+      "0.434807",
+      "0.565193"
+     ],
+     "t1": [
+      "0.501613",
+      "0.241935",
+      "0.256452",
+      "0.741935",
+      "0.258065",
+      "0.488710",
+      "0.511290",
+      "0.322581",
+      "0.677419",
+      "0.574194",
+      "0.425806",
+      "0.365936",
+      "0.384486",
+      "0.249578",
+      "0.721754",
+      "0.278246",
+      "0.367622",
+      "0.632378"
+     ],
+     "ilk3": [
+      "golEnCok3",
+      "ikisiDeGol",
+      "iyGolEnCok1"
+     ],
+     "t2": [
+      "iyGolEnCok1",
+      "ikisiDeGol",
+      "golEnCok2"
+     ],
+     "girdi_ozeti": "ac4729050238eba5ddd2b7e9207d3e1942473b9d135773f0e0032c063bd42086",
+     "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+     "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  ],
+  "beklenen": "E-KOSU-BAG"
+ },
+ {
+  "ad": "satir-silindi",
+  "taban": "tek",
+  "kip": "aday",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "sil",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "i": 0
+   }
+  ],
+  "beklenen": "E-ONEK"
+ },
+ {
+  "ad": "sonuctan-sonra-iptal",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "ekle",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "govde": {
+     "surum": "pazar-yuzdesi-v2-gol",
+     "tur": "iptal",
+     "mac_id": "900300",
+     "lig": "eng.1",
+     "ev_id": "6",
+     "dep_id": "10",
+     "baslama_planli": "2027-01-10T12:00:00Z",
+     "kayit_zamani": "2027-01-10T15:00:00Z",
+     "run_id": "1802315820",
+     "iptal_edilen": "ddbfe830e8ee6e12fb94805082bbbe7d8a9977ac6f0891ac62f2580e4482532f",
+     "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  ],
+  "beklenen": "E-IPTAL"
+ },
+ {
+  "ad": "bakis-no-tekrari",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "ekle",
+    "dosya": "pazar/olaylar.jsonl",
+    "govde": {
+     "tur": "bakis",
+     "run_id": "1802143020",
+     "zaman": "2027-02-09T03:17:00Z",
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "hipotez": "kapi",
+      "bakis_no": "1",
+      "n": "300",
+      "n_d": "298",
+      "son_mac_id": "900599",
+      "kapsama": "1.0000",
+      "tanikli_oran": "1.0000",
+      "z_a": "-3.4538",
+      "z_d": "2.2762",
+      "z_duy": "-3.4538",
+      "c": "3.471",
+      "kosul_a": "gecmedi",
+      "kosul_b": "gecmedi",
+      "kosul_c": "gecmedi",
+      "kosul_d": "gecmedi",
+      "kosul_duy": "gecmedi",
+      "sonuc": "surer",
+      "rapor_sha256": "b5e845e44a8a7ce0eebe917314913f420d2116ab4545b66475345036e61ebb17"
+     }
+    }
+   },
+   {
+    "op": "json",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "pazar-yuzdesi-v2-gol",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "-3.4538",
+       "z_d": "2.2762",
+       "z_duy": "-3.4538",
+       "c": "3.471",
+       "kosul_a": "gecmedi",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecmedi",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecmedi",
+       "sonuc": "surer",
+       "rapor_sha256": "b5e845e44a8a7ce0eebe917314913f420d2116ab4545b66475345036e61ebb17",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      },
+      {
+       "surum": "pazar-yuzdesi-v2-gol",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "-3.4538",
+       "z_d": "2.2762",
+       "z_duy": "-3.4538",
+       "c": "3.471",
+       "kosul_a": "gecmedi",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecmedi",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecmedi",
+       "sonuc": "surer",
+       "rapor_sha256": "b5e845e44a8a7ce0eebe917314913f420d2116ab4545b66475345036e61ebb17",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-BAKIS"
+ },
+ {
+  "ad": "acilistan-once-satir",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "i": 0,
+    "alan": {
+     "kayit_zamani": "2027-01-10T03:16:00Z"
+    }
+   }
+  ],
+  "beklenen": "E-SURUM-ONCE"
+ },
+ {
+  "ad": "dort-secim",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "i": 324,
+    "alan": {
+     "ilk3": [
+      "msEv",
+      "golEnAz2",
+      "ikisiDeGol",
+      "iyEv"
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-SEMA"
+ },
+ {
+  "ad": "bant-disi-birinci-secim",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "i": 324,
+    "alan": {
+     "ilk3": [
+      "iyGolEnAz1"
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-SEMA"
+ },
+ {
+  "ad": "gec-bakis",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "sil",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 6
+   },
+   {
+    "op": "metin",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/rapor/bakis-1.md",
+    "metin": null
+   },
+   {
+    "op": "json",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/ozet.json",
+    "alan": {
+     "bakislar": []
+    }
+   }
+  ],
+  "beklenen": "E-BAKIS-GEC"
+ },
+ {
+  "ad": "rapor-degisti",
+  "taban": "tek",
+  "kip": "aday",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "metin",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/rapor/bakis-1.md",
+    "metin": "# Bakış 1 — pazar-yuzdesi-v2-gol\n\n- n: 300 · son maç: 900599 · başlama: 2027-02-08T21:00:00Z\n- kapsama: 1.0000 (paydada geçerli hesabı olmayan 0) · tanıklı oran: 1.0000 · geçersiz satır: 0\n- kontrol edilmemiş 3-0 / 0-3 (kaynaktaki sonuçla sayıldı): yok\n- çözülmemiş (örneklem dışı): yok\n- İY bilinmediği için ilk 3–T2 kıyasından düşen: 6\n- sınır c_1: 3.471\n- (a) Brier-12 farkı: z_a = -3.4538\n- (b) ilk 3: 465 · T2: 478\n- (d) birinci seçim, n_d = 298: z_d = 2.2762\n- duyarlılık: z = -3.4538\n\n| bant | çift | farklı maç | hesap ort. | gerçekleşen | %95 aralık | içinde |\n|---|---|---|---|---|---|---|\n| 50–60 | 803 | 297 | 0.5497 | 0.5579 | [0.5247, 0.5917] | evet |\n| 60–70 | 848 | 283 | 0.6506 | 0.6545 | [0.6265, 0.6830] | evet |\n| 70–80 | 744 | 286 | 0.7478 | 0.7191 | [0.6900, 0.7477] | hayır |\n| 80–100 | 190 | 150 | 0.8232 | 0.7474 | [0.6831, 0.8087] | hayır |\n\n- (a) gecmedi · (b) gecmedi · (c) gecmedi · (d) gecmedi · duyarlılık gecmedi · sonuç: gecti\n\n\"geçti\" yalnız bu bakışta önceden yazılmış ölçütlerin (a, b, c, d, kapsama, duyarlılık, tanık) sağlandığını söyler; bahis oranıyla kıyas değildir, gelecek maçlar için güvence değildir. Sayıların adı yine \"hesap\"tır.\n"
+   }
+  ],
+  "beklenen": "E-RAPOR"
+ },
+ {
+  "ad": "gelecek-rapor-dolu",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "kopya",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/rapor/bakis-2.md",
+    "kaynak": "surum/pazar-yuzdesi-v2-gol/rapor/bakis-1.md"
+   }
+  ],
+  "beklenen": "E-RAPOR"
+ },
+ {
+  "ad": "hazirlik-acilisi-kurusuz",
+  "taban": "tek",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "asama": "hazirlik"
+   }
+  },
+  "v3": false,
+  "islemler": [],
+  "beklenen": "E-SURUM"
+ },
+ {
+  "ad": "acilmamis-surum-dosyasi",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "kopya",
+    "dosya": "surum/sahte-v3/hesaplar.jsonl",
+    "kaynak": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl"
+   }
+  ],
+  "beklenen": "E-SEMA"
+ },
+ {
+  "ad": "acik-surum-yazmadi",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "eski",
+    "dosya": "surum/sahte-v3/hesaplar.jsonl"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/sahte-v3/fark.jsonl"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/sahte-v3/listeler.jsonl"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/sahte-v3/ozet.json"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/sahte-v3/liste-ozet.json"
+   }
+  ],
+  "beklenen": "E-SURUM-EKSIK"
+ },
+ {
+  "ad": "kapisi-biten-erken-sustu",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "eski",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/fark.jsonl"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/listeler.jsonl"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/ozet.json"
+   },
+   {
+    "op": "eski",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/liste-ozet.json"
+   }
+  ],
+  "beklenen": "E-SURUM-EKSIK"
+ },
+ {
+  "ad": "kapisi-bitende-yeni-kapi-bakisi",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "ekle",
+    "dosya": "pazar/olaylar.jsonl",
+    "govde": {
+     "tur": "bakis",
+     "run_id": "1802315820",
+     "zaman": "2027-02-09T03:17:00Z",
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "hipotez": "kapi",
+      "bakis_no": "2",
+      "n": "600",
+      "n_d": "298",
+      "son_mac_id": "900599",
+      "kapsama": "1.0000",
+      "tanikli_oran": "1.0000",
+      "z_a": "4.8382",
+      "z_d": "9.0000",
+      "z_duy": "4.8382",
+      "c": "2.454",
+      "kosul_a": "gecti",
+      "kosul_b": "gecti",
+      "kosul_c": "gecti",
+      "kosul_d": "gecti",
+      "kosul_duy": "gecti",
+      "sonuc": "gecti",
+      "rapor_sha256": "1dbcbbf9bd3effa7f60c4e2f4cea61261507dbc98263af75f37b17c12e42da6e"
+     }
+    }
+   },
+   {
+    "op": "json",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "pazar-yuzdesi-v2-gol",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "4.8382",
+       "z_d": "9.0000",
+       "z_duy": "4.8382",
+       "c": "3.471",
+       "kosul_a": "gecti",
+       "kosul_b": "gecti",
+       "kosul_c": "gecti",
+       "kosul_d": "gecti",
+       "kosul_duy": "gecti",
+       "sonuc": "gecti",
+       "rapor_sha256": "1dbcbbf9bd3effa7f60c4e2f4cea61261507dbc98263af75f37b17c12e42da6e",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      },
+      {
+       "surum": "pazar-yuzdesi-v2-gol",
+       "hipotez": "kapi",
+       "bakis_no": "2",
+       "n": "600",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "4.8382",
+       "z_d": "9.0000",
+       "z_duy": "4.8382",
+       "c": "2.454",
+       "kosul_a": "gecti",
+       "kosul_b": "gecti",
+       "kosul_c": "gecti",
+       "kosul_d": "gecti",
+       "kosul_duy": "gecti",
+       "sonuc": "gecti",
+       "rapor_sha256": "1dbcbbf9bd3effa7f60c4e2f4cea61261507dbc98263af75f37b17c12e42da6e",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802315820"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-BAKIS"
+ },
+ {
+  "ad": "iptal-kumesi-esit-degil",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "ekle",
+    "dosya": "surum/sahte-v3/hesaplar.jsonl",
+    "govde": {
+     "surum": "sahte-v3",
+     "tur": "iptal",
+     "mac_id": "900620",
+     "lig": "eng.1",
+     "ev_id": "20",
+     "dep_id": "3",
+     "baslama_planli": "2027-02-11T12:00:00Z",
+     "kayit_zamani": "2027-02-11T03:17:00Z",
+     "run_id": "1802315820",
+     "iptal_edilen": "deecbed34ed1ff8f65b3e16a719241dbe9becd4cfb032bead800d19c8ced63a2",
+     "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   }
+  ],
+  "beklenen": "E-SURUM-EKSIK"
+ },
+ {
+  "ad": "yesil-kapisi-biten-tek-surum-yazar",
+  "taban": "gecti",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "yesil-kapisi-biten-tek-surum-aday",
+  "taban": "gecti",
+  "kip": "aday",
+  "v3": false,
+  "islemler": [],
+  "beklenen": "TAMAM"
+ },
+ {
+  "ad": "kapali-surum-yazar",
+  "taban": "gecti",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "kapi": {
+     "bakislar": [
+      300,
+      600,
+      300
+     ]
+    }
+   }
+  },
+  "v3": false,
+  "islemler": [],
+  "beklenen": "E-SURUM"
+ },
+ {
+  "ad": "acilis-penceresi-asildi",
+  "taban": "tek",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "muhur_zamani": "2026-12-10T03:17:00Z"
+   }
+  },
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 1,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "secenek_sayisi": "18",
+      "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "olcum_izi": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "muhur_zamani": "2026-12-10T03:17:00Z",
+      "ek_md_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "ek_json_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "dd_json_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "olcum_blob": "1111111111111111111111111111111111111111",
+      "bakis_blob": "2222222222222222222222222222222222222222",
+      "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dogrulayici_sha256": {
+       "dogrula.mjs": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+     }
+    }
+   }
+  ],
+  "beklenen": "E-SURUM"
+ },
+ {
+  "ad": "acilis-muhurden-once",
+  "taban": "tek",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "muhur_zamani": "2027-01-10T04:17:00Z"
+   }
+  },
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 1,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "secenek_sayisi": "18",
+      "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "olcum_izi": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "muhur_zamani": "2027-01-10T04:17:00Z",
+      "ek_md_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "ek_json_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "dd_json_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "olcum_blob": "1111111111111111111111111111111111111111",
+      "bakis_blob": "2222222222222222222222222222222222222222",
+      "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dogrulayici_sha256": {
+       "dogrula.mjs": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+     }
+    }
+   }
+  ],
+  "beklenen": "E-SURUM"
+ },
+ {
+  "ad": "bant-silindi",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 6,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "hipotez": "kapi",
+      "bakis_no": "1",
+      "n": "300",
+      "n_d": "298",
+      "son_mac_id": "900599",
+      "kapsama": "1.0000",
+      "tanikli_oran": "1.0000",
+      "z_a": "-3.4538",
+      "z_d": "2.2762",
+      "z_duy": "-3.4538",
+      "c": "3.471",
+      "kosul_a": "gecmedi",
+      "kosul_b": "gecmedi",
+      "kosul_c": "gecti",
+      "kosul_d": "gecmedi",
+      "kosul_duy": "gecmedi",
+      "sonuc": "surer",
+      "rapor_sha256": "323bb9016033f7642a3b6df67153479fd8c0390997edcf98478536fcedde9b2f"
+     }
+    }
+   },
+   {
+    "op": "metin",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/rapor/bakis-1.md",
+    "metin": "# Bakış 1 — pazar-yuzdesi-v2-gol\n\n- n: 300 · son maç: 900599 · başlama: 2027-02-08T21:00:00Z\n- kapsama: 1.0000 (paydada geçerli hesabı olmayan 0) · tanıklı oran: 1.0000 · geçersiz satır: 0\n- kontrol edilmemiş 3-0 / 0-3 (kaynaktaki sonuçla sayıldı): yok\n- çözülmemiş (örneklem dışı): yok\n- İY bilinmediği için ilk 3–T2 kıyasından düşen: 6\n- sınır c_1: 3.471\n- (a) Brier-12 farkı: z_a = -3.4538\n- (b) ilk 3: 465 · T2: 478\n- (d) birinci seçim, n_d = 298: z_d = 2.2762\n- duyarlılık: z = -3.4538\n\n| bant | çift | farklı maç | hesap ort. | gerçekleşen | %95 aralık | içinde |\n|---|---|---|---|---|---|---|\n| 50–60 | 803 | 297 | 0.5497 | 0.5579 | [0.5247, 0.5917] | evet |\n| 60–70 | 848 | 283 | 0.6506 | 0.6545 | [0.6265, 0.6830] | evet |\n\n- (a) gecmedi · (b) gecmedi · (c) gecti · (d) gecmedi · duyarlılık gecmedi · sonuç: surer\n\n\"geçti\" yalnız bu bakışta önceden yazılmış ölçütlerin (a, b, c, d, kapsama, duyarlılık, tanık) sağlandığını söyler; bahis oranıyla kıyas değildir, gelecek maçlar için güvence değildir. Sayıların adı yine \"hesap\"tır.\n"
+   },
+   {
+    "op": "json",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "pazar-yuzdesi-v2-gol",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "-3.4538",
+       "z_d": "2.2762",
+       "z_duy": "-3.4538",
+       "c": "3.471",
+       "kosul_a": "gecmedi",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecti",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecmedi",
+       "sonuc": "surer",
+       "rapor_sha256": "323bb9016033f7642a3b6df67153479fd8c0390997edcf98478536fcedde9b2f",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-RAPOR"
+ },
+ {
+  "ad": "bant-az-veri-etiketi",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 6,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "hipotez": "kapi",
+      "bakis_no": "1",
+      "n": "300",
+      "n_d": "298",
+      "son_mac_id": "900599",
+      "kapsama": "1.0000",
+      "tanikli_oran": "1.0000",
+      "z_a": "-3.4538",
+      "z_d": "2.2762",
+      "z_duy": "-3.4538",
+      "c": "3.471",
+      "kosul_a": "gecmedi",
+      "kosul_b": "gecmedi",
+      "kosul_c": "gecti",
+      "kosul_d": "gecmedi",
+      "kosul_duy": "gecmedi",
+      "sonuc": "surer",
+      "rapor_sha256": "7a308e21f0368002665dde4558a3133c9255b92ad3a07ac156f5deebb9a08947"
+     }
+    }
+   },
+   {
+    "op": "metin",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/rapor/bakis-1.md",
+    "metin": "# Bakış 1 — pazar-yuzdesi-v2-gol\n\n- n: 300 · son maç: 900599 · başlama: 2027-02-08T21:00:00Z\n- kapsama: 1.0000 (paydada geçerli hesabı olmayan 0) · tanıklı oran: 1.0000 · geçersiz satır: 0\n- kontrol edilmemiş 3-0 / 0-3 (kaynaktaki sonuçla sayıldı): yok\n- çözülmemiş (örneklem dışı): yok\n- İY bilinmediği için ilk 3–T2 kıyasından düşen: 6\n- sınır c_1: 3.471\n- (a) Brier-12 farkı: z_a = -3.4538\n- (b) ilk 3: 465 · T2: 478\n- (d) birinci seçim, n_d = 298: z_d = 2.2762\n- duyarlılık: z = -3.4538\n\n| bant | çift | farklı maç | hesap ort. | gerçekleşen | %95 aralık | içinde |\n|---|---|---|---|---|---|---|\n| 50–60 | 803 | 297 | 0.5497 | 0.5579 | [0.5247, 0.5917] | evet |\n| 60–70 | 848 | 283 | 0.6506 | 0.6545 | [0.6265, 0.6830] | evet |\n| 70–80 | 744 | 286 | 0.7478 | 0.7191 | [0.6900, 0.7477] | az veri |\n| 80–100 | 190 | 150 | 0.8232 | 0.7474 | [0.6831, 0.8087] | az veri |\n\n- (a) gecmedi · (b) gecmedi · (c) gecti · (d) gecmedi · duyarlılık gecmedi · sonuç: surer\n\n\"geçti\" yalnız bu bakışta önceden yazılmış ölçütlerin (a, b, c, d, kapsama, duyarlılık, tanık) sağlandığını söyler; bahis oranıyla kıyas değildir, gelecek maçlar için güvence değildir. Sayıların adı yine \"hesap\"tır.\n"
+   },
+   {
+    "op": "json",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "pazar-yuzdesi-v2-gol",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "-3.4538",
+       "z_d": "2.2762",
+       "z_duy": "-3.4538",
+       "c": "3.471",
+       "kosul_a": "gecmedi",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecti",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecmedi",
+       "sonuc": "surer",
+       "rapor_sha256": "7a308e21f0368002665dde4558a3133c9255b92ad3a07ac156f5deebb9a08947",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-BAKIS"
+ },
+ {
+  "ad": "h2-son-mac-degisti",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 9,
+    "alan": {
+     "icerik": {
+      "surum": "sahte-v3",
+      "hipotez": "H2",
+      "ortak": "pazar-yuzdesi-v2-gol",
+      "bakis_no": "1",
+      "n": "300",
+      "son_mac_id": "900600",
+      "z": "-5.6249",
+      "c": "3.471",
+      "sonuc": "surer",
+      "rapor_sha256": "46515708e7005158f40fdd4c7b881e5ecb8319f338edb7f4b0584721e262e91d"
+     }
+    }
+   },
+   {
+    "op": "metin",
+    "dosya": "surum/sahte-v3/rapor/h2-bakis-1.md",
+    "metin": "# H2 bakış 1 — sahte-v3 / pazar-yuzdesi-v2-gol\n\n- n (eşli maç): 300 · son maç: 900600 · başlama: 2027-02-08T21:00:00Z\n- sınır c_1: 3.471\n- Brier-12 farkı (pazar-yuzdesi-v2-gol − sahte-v3): z = -5.6249\n\n- sonuç: surer\n\n\"geçti\" yalnız bu eşli maçlarda önceden yazılmış ölçütün sağlandığını söyler; hiçbir sürümün sayılarının adını değiştirmez, bahis oranıyla kıyas değildir.\n"
+   },
+   {
+    "op": "json",
+    "dosya": "surum/sahte-v3/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "sahte-v3",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "4.3628",
+       "z_d": "1.8243",
+       "z_duy": "4.3628",
+       "c": "3.471",
+       "kosul_a": "gecti",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecti",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecti",
+       "sonuc": "surer",
+       "rapor_sha256": "28be3b5680cc9734cd074c180119fb4a4ea45566a5a0642c4eb4d13ba9764c4f",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      },
+      {
+       "surum": "sahte-v3",
+       "hipotez": "H2",
+       "ortak": "pazar-yuzdesi-v2-gol",
+       "bakis_no": "1",
+       "n": "300",
+       "son_mac_id": "900600",
+       "z": "-5.6249",
+       "c": "3.471",
+       "sonuc": "surer",
+       "rapor_sha256": "46515708e7005158f40fdd4c7b881e5ecb8319f338edb7f4b0584721e262e91d",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-BAKIS"
+ },
+ {
+  "ad": "h2-n-degisti",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 9,
+    "alan": {
+     "icerik": {
+      "surum": "sahte-v3",
+      "hipotez": "H2",
+      "ortak": "pazar-yuzdesi-v2-gol",
+      "bakis_no": "1",
+      "n": "301",
+      "son_mac_id": "900599",
+      "z": "-5.6249",
+      "c": "3.471",
+      "sonuc": "surer",
+      "rapor_sha256": "9df04fe1833b8995a651978c88bb694eefd39d3a30e3471385f23dc189b9266f"
+     }
+    }
+   },
+   {
+    "op": "metin",
+    "dosya": "surum/sahte-v3/rapor/h2-bakis-1.md",
+    "metin": "# H2 bakış 1 — sahte-v3 / pazar-yuzdesi-v2-gol\n\n- n (eşli maç): 301 · son maç: 900599 · başlama: 2027-02-08T21:00:00Z\n- sınır c_1: 3.471\n- Brier-12 farkı (pazar-yuzdesi-v2-gol − sahte-v3): z = -5.6249\n\n- sonuç: surer\n\n\"geçti\" yalnız bu eşli maçlarda önceden yazılmış ölçütün sağlandığını söyler; hiçbir sürümün sayılarının adını değiştirmez, bahis oranıyla kıyas değildir.\n"
+   },
+   {
+    "op": "json",
+    "dosya": "surum/sahte-v3/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "sahte-v3",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "4.3628",
+       "z_d": "1.8243",
+       "z_duy": "4.3628",
+       "c": "3.471",
+       "kosul_a": "gecti",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecti",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecti",
+       "sonuc": "surer",
+       "rapor_sha256": "28be3b5680cc9734cd074c180119fb4a4ea45566a5a0642c4eb4d13ba9764c4f",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      },
+      {
+       "surum": "sahte-v3",
+       "hipotez": "H2",
+       "ortak": "pazar-yuzdesi-v2-gol",
+       "bakis_no": "1",
+       "n": "301",
+       "son_mac_id": "900599",
+       "z": "-5.6249",
+       "c": "3.471",
+       "sonuc": "surer",
+       "rapor_sha256": "9df04fe1833b8995a651978c88bb694eefd39d3a30e3471385f23dc189b9266f",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-SEMA"
+ },
+ {
+  "ad": "h2-yazilmadi",
+  "taban": "esli",
+  "kip": "kontrol",
+  "v3": true,
+  "islemler": [
+   {
+    "op": "sil",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 9
+   },
+   {
+    "op": "metin",
+    "dosya": "surum/sahte-v3/rapor/h2-bakis-1.md",
+    "metin": null
+   },
+   {
+    "op": "json",
+    "dosya": "surum/sahte-v3/ozet.json",
+    "alan": {
+     "bakislar": [
+      {
+       "surum": "sahte-v3",
+       "hipotez": "kapi",
+       "bakis_no": "1",
+       "n": "300",
+       "n_d": "298",
+       "son_mac_id": "900599",
+       "kapsama": "1.0000",
+       "tanikli_oran": "1.0000",
+       "z_a": "4.3628",
+       "z_d": "1.8243",
+       "z_duy": "4.3628",
+       "c": "3.471",
+       "kosul_a": "gecti",
+       "kosul_b": "gecmedi",
+       "kosul_c": "gecti",
+       "kosul_d": "gecmedi",
+       "kosul_duy": "gecti",
+       "sonuc": "surer",
+       "rapor_sha256": "28be3b5680cc9734cd074c180119fb4a4ea45566a5a0642c4eb4d13ba9764c4f",
+       "zaman": "2027-02-09T03:17:00Z",
+       "run_id": "1802143020"
+      }
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-BAKIS-GEC"
+ },
+ {
+  "ad": "kenarda-kesin-aday-dusuruldu",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "surum/pazar-yuzdesi-v2-gol/hesaplar.jsonl",
+    "i": 0,
+    "alan": {
+     "hesap": [
+      "0.700000",
+      "0.200000",
+      "0.100000",
+      "0.800000",
+      "0.200000",
+      "0.600000",
+      "0.400000",
+      "0.300000",
+      "0.700000",
+      "0.655000",
+      "0.345000",
+      "0.300000",
+      "0.450000",
+      "0.250000",
+      "0.700000",
+      "0.300000",
+      "0.200000",
+      "0.800000"
+     ],
+     "ilk3": [
+      "golEnAz3",
+      "iyBerabere",
+      "enAzBiriGolsuz"
+     ]
+    }
+   }
+  ],
+  "beklenen": "E-SEMA"
+ },
+ {
+  "ad": "acilis-olayinda-muhur-farkli",
+  "taban": "tek",
+  "kip": "kontrol",
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 1,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "secenek_sayisi": "18",
+      "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "olcum_izi": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "muhur_zamani": "2027-01-04T03:17:00Z",
+      "ek_md_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "ek_json_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "dd_json_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "olcum_blob": "1111111111111111111111111111111111111111",
+      "bakis_blob": "2222222222222222222222222222222222222222",
+      "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dogrulayici_sha256": {
+       "dogrula.mjs": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+     }
+    }
+   }
+  ],
+  "beklenen": "E-SURUM"
+ },
+ {
+  "ad": "muhur-zamani-ofsetli",
+  "taban": "tek",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "muhur_zamani": "2027-01-05T03:17:00+00:00"
+   }
+  },
+  "v3": false,
+  "islemler": [],
+  "beklenen": "E-SURUM"
+ },
+ {
+  "ad": "muhur-zamani-takvimde-yok",
+  "taban": "tek",
+  "kip": "kontrol",
+  "tablo": {
+   "pazar-yuzdesi-v2-gol": {
+    "muhur_zamani": "2027-01-04T24:00:00Z"
+   }
+  },
+  "v3": false,
+  "islemler": [
+   {
+    "op": "degistir",
+    "dosya": "pazar/olaylar.jsonl",
+    "i": 1,
+    "alan": {
+     "icerik": {
+      "surum": "pazar-yuzdesi-v2-gol",
+      "secenek_sayisi": "18",
+      "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "olcum_izi": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "muhur_zamani": "2027-01-04T24:00:00Z",
+      "ek_md_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "ek_json_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "dd_json_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "olcum_blob": "1111111111111111111111111111111111111111",
+      "bakis_blob": "2222222222222222222222222222222222222222",
+      "kod_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "dogrulayici_sha256": {
+       "dogrula.mjs": "7777777777777777777777777777777777777777777777777777777777777777"
+      }
+     }
+    }
+   }
+  ],
+  "beklenen": "E-SURUM"
+ }
+]

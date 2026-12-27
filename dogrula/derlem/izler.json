@@ -1,0 +1,24 @@
+{
+  "surumler": {
+    "pazar-yuzdesi-v2-gol": {
+      "asama": "acik",
+      "param_ozeti": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "hesap_izi": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "olcum_izi": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "muhur_zamani": "2027-01-05T03:17:00Z"
+    }
+  },
+  "v3": {
+    "surum": "sahte-v3",
+    "kural": "pazar-yuzdesi-v2-gol",
+    "esli": {
+      "hipotez": "H2",
+      "ortak": "pazar-yuzdesi-v2-gol"
+    },
+    "asama": "acik",
+    "param_ozeti": "4444444444444444444444444444444444444444444444444444444444444444",
+    "hesap_izi": "5555555555555555555555555555555555555555555555555555555555555555",
+    "olcum_izi": "6666666666666666666666666666666666666666666666666666666666666666",
+    "muhur_zamani": "2027-01-05T03:17:00Z"
+  }
+}
