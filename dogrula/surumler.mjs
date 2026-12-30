@@ -5,6 +5,13 @@
 const V2_SECENEKLER = ['msEv', 'msBerabere', 'msDep', 'golEnAz2', 'golEnCok1', 'golEnAz3', 'golEnCok2', 'golEnAz4', 'golEnCok3', 'ikisiDeGol', 'enAzBiriGolsuz', 'iyEv', 'iyBerabere', 'iyDep', 'iyGolEnAz1', 'iyGolsuz', 'iyGolEnAz2', 'iyGolEnCok1']
 const V2_AILE = ['MS', 'MS', 'MS', 'AU', 'AU', 'AU', 'AU', 'AU', 'AU', 'KG', 'KG', 'IY', 'IY', 'IY', 'IAU', 'IAU', 'IAU', 'IAU']
 const V2_ILK3 = { adet: [0, 3], adayBandi: [10, 66], gruplar: { MS: 'MS', AU: 'AU', KG: 'KG', IY: 'IY', IAU: 'IAU' }, siralamaAlani: 'hesap' }
+const V2_TUMLEYEN = [[0, 1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12, 13], [14, 15], [16, 17]]
+const ZINCIR = ['onceki_ozet', 'ozet']
+const V2_HESAP = ['surum', 'tur', 'mac_id', 'lig', 'ev_id', 'dep_id', 'baslama_planli', 'kayit_zamani', 'run_id', 'hesap', 'ortalama', 'poisson', 't1', 'ilk3', 't2', 'girdi_ozeti', 'param_ozeti', 'hesap_izi', 'kod_sha', ...ZINCIR]
+// v3 (DD-6): ilk 3 K-10 B (AU ile KG tek grup), G4'ün donmuş `kotu` aileleri aday değil (bu sürümde yok); hesap satırında `ortalama` ve
+// `poisson` yok.
+const V3_ILK3 = { adet: [0, 3], adayBandi: [10, 66], gruplar: { MS: 'MS', AU: 'AU+KG', KG: 'AU+KG', IY: 'IY', IAU: 'IAU' }, siralamaAlani: 'hesap', haricAileler: [] }
+const V3_HESAP = V2_HESAP.filter((a) => a !== 'ortalama' && a !== 'poisson')
 
 export const SURUMLER = [
   {
@@ -13,10 +20,12 @@ export const SURUMLER = [
     secenekler: V2_SECENEKLER,
     aileler: V2_AILE,
     /** Toplamı 1 olan kümeler (seçenek dizinleri); uçlu kümeler en büyük kalanla, ikililer yuvarlamayla gösterilir. */
-    tumleyenler: [[0, 1, 2], [3, 4], [5, 6], [7, 8], [9, 10], [11, 12, 13], [14, 15], [16, 17]],
+    tumleyenler: V2_TUMLEYEN,
     gosterim: { yuvarlama: 'en-buyuk-kalan-esitlikte-secenek-sirasi', enAz: 1, enCok: 99 },
     ilk3: V2_ILK3,
     t2: { ...V2_ILK3, siralamaAlani: 't1' },
+    /** Hesap satırının alanları (zincir alanları dahil, sırayla). */
+    alanlar: { hesap: V2_HESAP },
     // Bantlar ve eşikler (c) koşulunun bant kümesi: rapor tam bu bantları bu sırayla taşır; "az veri" çift < bantEnAzCift ya da maç < bantEnAzMac.
     kapi: {
       bakislar: [300, 600, 900],
@@ -33,7 +42,34 @@ export const SURUMLER = [
     hesap_izi: '5fe3cea9fbda94b7cb7dc8cb73497eeb9a4d6d5948dfceedab5f9e77003391cd',
     olcum_izi: '52554f1a1a9c35def19e38d6f2071669e3fa9aa55eed5e20cc0df067a240d3be',
     /** Mühür commit'inin zamanı (izlerle aynı commit); açılış bundan önce olamaz ve en geç `kapi.acilisSuresiGun` gün sonradır. Hazırlıkta null. */
-    muhur_zamani: '2026-12-27T04:46:38Z',
+    muhur_zamani: '2026-12-30T21:56:55Z',
+  },
+  {
+    surum: 'pazar-yuzdesi-v3',
+    asama: 'hazirlik',
+    secenekler: V2_SECENEKLER,
+    aileler: V2_AILE,
+    tumleyenler: V2_TUMLEYEN,
+    gosterim: { yuvarlama: 'en-buyuk-kalan-esitlikte-secenek-sirasi', enAz: 1, enCok: 99 },
+    ilk3: V3_ILK3,
+    t2: { ...V3_ILK3, siralamaAlani: 't1' },
+    alanlar: { hesap: V3_HESAP },
+    kapi: {
+      bakislar: [300, 600, 900],
+      sinirlar: [3.471, 2.454, 2.004],
+      kosullar: ['a', 'b', 'c', 'd'],
+      dEsik: -5,
+      acilisSuresiGun: 30,
+      bantlar: [[50, 60], [60, 70], [70, 80], [80, 100]],
+      bantEnAzCift: 30,
+      bantEnAzMac: 30,
+    },
+    /** Eşli kıyas H2 bu sürümün ön kaydında; ortak v2-gol. */
+    esli: { hipotez: 'H2', ortak: 'pazar-yuzdesi-v2-gol' },
+    param_ozeti: 'ad43d188f94720713076c6194f19cae874ff9fe609ead92ce0f9f355eec48fda',
+    hesap_izi: '2573a6ea8324201a04f65aa0b74e2b14d232e1f987abbec815764eb7fa7f665f',
+    olcum_izi: '6289ca82dd3a911d17d797547be2c1214189578601b7aa08dfb83088b1f11298',
+    muhur_zamani: '2026-12-30T21:56:55Z',
   },
 ]
 
@@ -122,13 +158,15 @@ export function ilkUcDenetle(secim, dizi, kural, T) {
   const idx = secim.map((k) => T.secenekler.indexOf(k))
   if (idx.some((i) => i < 0 || dizi[i] === null)) return false
   const grup = (i) => kural.gruplar[T.aileler[i]]
+  const haric = new Set(kural.haricAileler ?? [])
+  if (idx.some((i) => haric.has(T.aileler[i]))) return false
   const g = gosterim(dizi, T)
   const [alt, ust] = kural.adayBandi
   const kesin = []
   const belki = []
   dizi.forEach((x, i) => {
     const v = g.deger[i]
-    if (x === null || v === null) return
+    if (x === null || v === null || haric.has(T.aileler[i])) return
     const bantta = (y) => y >= alt && y <= ust
     if (g.belirsiz[i] && g.olasi[i] !== null) {
       const [a, b] = g.olasi[i].map(bantta)

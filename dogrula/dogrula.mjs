@@ -132,7 +132,7 @@ export function kayitDenetle(oku, kip, b = {}) {
   })
   for (const T of tablo)
     bakislarDenetle({ ...z, hesaplar: surumSatirlari[T.surum].hesaplar }, T, oku, surumYollari(T.surum), durumOnce(T.surum), T.esli ? (surumSatirlari[T.esli.ortak]?.hesaplar ?? []) : [])
-  return { ...z, surumler: surumSatirlari, tablo }
+  return { ...z, surumler: surumSatirlari, tablo, durumOnce }
 }
 
 const dosyaMi = (p) => existsSync(p) && statSync(p).isFile()
@@ -152,8 +152,8 @@ const zincirler = (tablo) => [
 
 /**
  * Koşu bağı (B-1): adayın eski kayda eklediği her satır bu koşunun `run_id`'sini ve [başlangıç − 5 dk, şimdi + 1 dk] aralığında bir
- * zamanı taşır; yeni hesap satırı pencerede yazılmıştır. Bu koşuda yazan her sürümün özetleri bu koşuya aittir; yazmayan sürümün
- * özetleri değişmez.
+ * zamanı taşır; yeni hesap satırı pencerede yazılmıştır. Yazan durumdaki (açık, kapı bitti) sürümün değişen özetleri bu koşuya
+ * aittir, yeni satırı olmasa da (sessiz koşu); yazmayan (açılmamış, kapalı) sürümün özetleri değişmez.
  */
 function kosuBagi(eski, aday, kosu, z) {
   const alt = Date.parse(kosu.baslangic) - ONCE_PAY
@@ -173,15 +173,16 @@ function kosuBagi(eski, aday, kosu, z) {
       }
     })
   }
-  const yazdi = (s) => ['hesaplar', 'fark', 'listeler'].some((ad) => z.surumler[s][ad].some((x) => x.run_id === kosu.run_id)) ||
-    z.olaylar.some((o) => o.run_id === kosu.run_id && o.tur === 'surum_acildi' && o.icerik.surum === s)
-  const ortakYazildi = Object.values(ORTAK).some((d) => aday(d) !== eski(d))
+  // Sürüm özetleri (spec 2026-12-21 §liste-ozet: "her koşuda baştan üretilir", `son_kosu` son başarılı koşu, bayatlık bugünün işlem
+  // gününü arar; 2026-12-26 §E-KOSU-BAG): bu koşuda yazan (açık ya da kapı bitti; bu koşuda açılan dahil) sürümün özeti, yeni satırı
+  // olmasa da (sessiz koşu, M3 denetimi 4. tur N-2) bu koşuya bağlı yeniden yazılabilir. Yazmayan (açılmamış, kapalı) sürümünki değişmez.
+  const yazan = (s) => ['acik', 'kapi_bitti'].includes(z.durumOnce(s)(kosu.run_id))
   for (const T of z.tablo) {
     const d = surumYollari(T.surum)
     for (const dosya of [d.ozet, d.listeOzeti]) {
       const metin = aday(dosya)
       const acik = z.olaylar.some((o) => o.tur === 'surum_acildi' && o.icerik.surum === T.surum)
-      if (!acik || (!yazdi(T.surum) && !ortakYazildi) || metin === eski(dosya)) {
+      if (!acik || !yazan(T.surum) || metin === eski(dosya)) {
         if (metin !== eski(dosya)) throw new Red('E-KOSU-BAG', dosya)
         continue
       }

@@ -31,6 +31,7 @@ jobs:
       contents: read
     outputs:
       aday: ${{ steps.uret.outputs.aday }}
+      beklenmeyen: ${{ steps.uret.outputs.beklenmeyen }}
     steps:
       - name: Koşu koşulu
         id: kosul
@@ -73,12 +74,17 @@ jobs:
         run: |
           export KOD_SHA="$(git rev-parse HEAD 2>>"$RUNNER_TEMP/hata.log")"
           if [ "$KAYIT_ACIK" != "true" ]; then echo "kayit_kapali=1"; KURU=1; fi
+          # Çıkış 3 (M-R2): aday yazıldı / doğrulandı, ama yazan sürümde beklenmeyen hata var (o maçlar alinamadi). Aday yine yazılır;
+          # iş sonda kırmızıya döner (aday varsa yaz işinin sonunda, yoksa bu işin sonunda).
+          rc=0
           if [ "$KURU" = "1" ]; then
             # Kuru + doğrula: aday geçici klasörde, bu kayıt deposunun doğrulayıcısı salt okunur denetler; artifact ve push yok.
-            node --import tsx scripts/pazar-kaydet.ts --kuru --dogrula "$RUNNER_TEMP/kuru" --kayit ../kayit 2>>"$RUNNER_TEMP/hata.log" || { echo "E-HESAPLA"; exit 1; }
+            node --import tsx scripts/pazar-kaydet.ts --kuru --dogrula "$RUNNER_TEMP/kuru" --kayit ../kayit 2>>"$RUNNER_TEMP/hata.log" || rc=$?
+            if [ "$rc" = 3 ]; then echo "beklenmeyen=1" >> "$GITHUB_OUTPUT"; elif [ "$rc" != 0 ]; then echo "E-HESAPLA"; exit 1; fi
             echo "aday=0" >> "$GITHUB_OUTPUT"
           else
-            node --import tsx scripts/pazar-kaydet.ts --kayit ../kayit --cikti ../aday 2>>"$RUNNER_TEMP/hata.log" || { echo "E-HESAPLA"; exit 1; }
+            node --import tsx scripts/pazar-kaydet.ts --kayit ../kayit --cikti ../aday 2>>"$RUNNER_TEMP/hata.log" || rc=$?
+            if [ "$rc" = 3 ]; then echo "beklenmeyen=1" >> "$GITHUB_OUTPUT"; elif [ "$rc" != 0 ]; then echo "E-HESAPLA"; exit 1; fi
             if [ -d ../aday ]; then echo "aday=1" >> "$GITHUB_OUTPUT"; else echo "aday=0" >> "$GITHUB_OUTPUT"; fi
           fi
       - name: Aday artifact
@@ -90,6 +96,11 @@ jobs:
           retention-days: 1
           if-no-files-found: error
           include-hidden-files: false
+      # Aday yoksa ya da yaz işi koşmayacaksa (kayıt koşu sırasında kapatıldı; N-1) kırmızı burada; aday yazılacaksa yaz işinin sonunda.
+      - name: Beklenmeyen hata (aday yok ya da yaz işi koşmaz; M-R2)
+        if: steps.uret.outputs.beklenmeyen == '1' && (steps.uret.outputs.aday != '1' || vars.KAYIT_ACIK != 'true')
+        run: |
+          echo "E-BEKLENMEYEN"; exit 1
 
   yaz:
     needs: hesapla
@@ -144,6 +155,10 @@ jobs:
             surum/pazar-yuzdesi-v2-gol/ozet.json surum/pazar-yuzdesi-v2-gol/liste-ozet.json \
             surum/pazar-yuzdesi-v2-gol/rapor/bakis-1.md surum/pazar-yuzdesi-v2-gol/rapor/bakis-2.md surum/pazar-yuzdesi-v2-gol/rapor/bakis-3.md \
             surum/pazar-yuzdesi-v2-gol/rapor/h2-bakis-1.md surum/pazar-yuzdesi-v2-gol/rapor/h2-bakis-2.md surum/pazar-yuzdesi-v2-gol/rapor/h2-bakis-3.md \
+            surum/pazar-yuzdesi-v3/hesaplar.jsonl surum/pazar-yuzdesi-v3/fark.jsonl surum/pazar-yuzdesi-v3/listeler.jsonl \
+            surum/pazar-yuzdesi-v3/ozet.json surum/pazar-yuzdesi-v3/liste-ozet.json \
+            surum/pazar-yuzdesi-v3/rapor/bakis-1.md surum/pazar-yuzdesi-v3/rapor/bakis-2.md surum/pazar-yuzdesi-v3/rapor/bakis-3.md \
+            surum/pazar-yuzdesi-v3/rapor/h2-bakis-1.md surum/pazar-yuzdesi-v3/rapor/h2-bakis-2.md surum/pazar-yuzdesi-v3/rapor/h2-bakis-3.md \
             ; do
             if [ -f "aday/$f" ]; then mkdir -p "kayit/$(dirname "$f")"; cp "aday/$f" "kayit/$f"; fi
           done
@@ -171,6 +186,10 @@ jobs:
           yetki="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           echo "::add-mask::$yetki"
           git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $yetki" push --quiet origin HEAD:main 2>>"$RUNNER_TEMP/hata.log" || { echo "E-PUSH"; exit 1; }
+      - name: Beklenmeyen hata (aday yazıldı; M-R2)
+        if: needs.hesapla.outputs.beklenmeyen == '1'
+        run: |
+          echo "E-BEKLENMEYEN"; exit 1
       - name: Hata bildirimi (açık Issue varsa ona yorum; tekil başlık)
         if: failure()
         env:

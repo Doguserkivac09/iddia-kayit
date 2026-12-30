@@ -1,7 +1,9 @@
 // `yaz` işinin yardımcısı (spec 2026-12-21-ileriye-donuk-kayit §2.2 `yaz` adım 3–5). YALNIZ Node yerleşikleri; uygulama kodu yok.
 //   node dogrula/yaz.mjs <kayıt kökü>
 // 1. Hesap satırı yazmış (herhangi bir sürümde) ama henüz tanıklanmamış `kaydet` koşularını GitHub API'den okur, `pazar/tanik.jsonl`'a
-//    ekler (sunucu saati).
+//    ekler (sunucu saati). Tanık, satırı yazan denemeyi kaydeder: yalnız ilk deneme yazar (spec 2026-12-21 §2.4 m.300), bu yüzden
+//    koşunun son denemesi değil `attempts/1` okunur; koşu sonradan elle yeniden denense de ilk denemenin satırları geçersiz olmaz
+//    Yanıt ilk denemeyi göstermezse tanık yazılmaz (satır tanıksız kalır, ölçümde geçersiz).
 // 2. Son tamamlanmış `kontrol.yml` koşusunun sonucunu her sürümün `ozet.json` ve `liste-ozet.json`'una `kontrol` olarak yazar.
 // 3. Bütün zincir başlarını (ortak + sürüm başına) `damga/<run_id>.json`'a yazar (OTS ile bu dosya damgalanır).
 // Belirteç yalnız istek başlığında; loga yalnız sabit kodlar ve sayılar yazılır.
@@ -39,12 +41,12 @@ async function tanikla() {
   for (const id of bekleyen) {
     let r
     try {
-      r = await api(`/actions/runs/${id}`)
+      r = await api(`/actions/runs/${id}/attempts/1`)
     } catch {
       hata++
       continue
     }
-    if (String(r.id) !== id || !/^\d+$/.test(String(r.run_attempt)) || !/^[0-9a-f]{40}$/.test(r.head_sha)) {
+    if (String(r.id) !== id || String(r.run_attempt) !== '1' || !/^[0-9a-f]{40}$/.test(r.head_sha)) {
       hata++
       continue
     }

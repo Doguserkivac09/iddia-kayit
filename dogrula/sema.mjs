@@ -133,14 +133,15 @@ export function satirDenetle(tip, s, T = null) {
     zamanMi(s.baslama_planli) && zamanMi(s.kayit_zamani) && dize(s.run_id, R.run) && dize(s.kod_sha, R.hex40)
   switch (tip) {
     case 'hesaplar': {
-      const a = ALANLAR[s.tur]
+      // Hesap satırının alanları sürümün tablosundan (v3: `ortalama` ve `poisson` yok); öteki türler ortak.
+      const a = s.tur === 'hesap' && T !== null ? T.alanlar.hesap : ALANLAR[s.tur]
       if (!a || anahtarlar(s) !== JSON.stringify(a) || !ortak()) return false
       const sabit = () => s.param_ozeti === T.param_ozeti && s.hesap_izi === T.hesap_izi
       if (s.tur === 'hesap') {
         const bos = (d) => d.map((x) => x === null).join()
+        const diziler = ['hesap', 'ortalama', 'poisson', 't1'].filter((x) => a.includes(x))
         return (
-          p6Dizi(s.hesap, T) && p6Dizi(s.ortalama, T) && p6Dizi(s.poisson, T) && p6Dizi(s.t1, T) && bos(s.hesap) === bos(s.ortalama) &&
-          bos(s.hesap) === bos(s.poisson) && bos(s.hesap) === bos(s.t1) && ['hesap', 'ortalama', 'poisson', 't1'].every((a) => tutarli(s[a], T)) &&
+          diziler.every((x) => p6Dizi(s[x], T)) && diziler.every((x) => bos(s[x]) === bos(s.hesap)) && diziler.every((x) => tutarli(s[x], T)) &&
           ilkUcDenetle(s.ilk3, s.hesap, T.ilk3, T) && ilkUcDenetle(s.t2, s.t1, T.t2, T) && dize(s.girdi_ozeti, R.hex64) && sabit()
         )
       }

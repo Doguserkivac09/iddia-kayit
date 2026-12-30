@@ -19,7 +19,8 @@ Sürüm listesi `dogrula/surumler.mjs`'tedir (uygulama deposunda `lib/kayit/suru
 
 | Sürüm | Aşama | Durum |
 |---|---|---|
-| `pazar-yuzdesi-v2-gol` | açık | Mühürlü (2026-12-27T04:46:38Z); açılış en geç mühürden 30 gün sonra. İzler `dogrula/surumler.mjs`'te. |
+| `pazar-yuzdesi-v2-gol` | açık | Mühürlü (2026-12-30T21:56:55Z); açılış en geç mühürden 30 gün sonra. İzler `dogrula/surumler.mjs`'te. |
+| `pazar-yuzdesi-v3` | hazırlık | Mühürlü (2026-12-30T21:56:55Z); kuru günlerden sonra ayrı bir PR `acik` yapar; açılış en geç mühürden 30 gün sonra. İzler `dogrula/surumler.mjs`'te. |
 
 Aşama `hazirlik` olan sürüm açılamaz (`E-SURUM`); `acik` olan sürüm ilk koşusunda `surum_acildi` olayıyla açılır ve örneklem penceresi
 o andan başlar. Açılış, tablodaki mühür zamanından (`muhur_zamani`, `YYYY-MM-DDTHH:MM:SSZ`) en geç 30 gün sonra olmalıdır; açılış olayı
@@ -70,12 +71,12 @@ ots verify damga/<koşu>.json.ots          # damga; bir Bitcoin düğümü gerek
 
 bakis.mjs SHA-256: `b91e3c40fe848c7fd374eec104fd9a17ff8effd9617bd02902bd1d00059f54b9`
 derlem.mjs SHA-256: `ffa164ba76b5113c46ef245802ea60287fbbd7a3a4cd786b835ea958c237de25`
-dogrula.mjs SHA-256: `3c2fe8411cd2e399855e239cfbbb030bf21574d7204aefba02e2152b0f1721b1`
+dogrula.mjs SHA-256: `289571280f4688a494b1cd25c29cc811e682cc86baf396079231a011d517f85a`
 kume.mjs SHA-256: `dbf7bdf07917ec19022fa47783affd0e9b3ad0edaa4d1cbf207339a0375c684f`
-liste.mjs SHA-256: `0d5309e82fbccc88e4d3e172b99241c3945dcb30027a7b0e4823a38eb30afff2`
-sema.mjs SHA-256: `099a45ce8169b8bdb6cbcf60bdcb0d2328b38041bd8b37d03648d56942860d99`
-surumler.mjs SHA-256: `ea51dbebb6aa82be1c7552a7eec8563bf11e5b226fe91321d53238cfc4a4487e`
-yaz.mjs SHA-256: `f2ec8a4b18c377952bcc8902b5609fa11c38a60f05a35c80b81d9105a8430b1a`
+liste.mjs SHA-256: `188319fe3b33ae88b74b7cc9f9841d2afa234b0a3e7486baabd8deb4d0194229`
+sema.mjs SHA-256: `06ff637b37d12d5cadd81ae4bc90a4545e9a9281ad86128684ee405ffa1db36a`
+surumler.mjs SHA-256: `24c5bf1277be9bf3a53cab6dc6422f721503f2a3434ef30d8c124090dde2f396`
+yaz.mjs SHA-256: `765bdd0f3568d462e9ade4e69a94e2814d1f4f5369de93e4e3a798b15957aca4`
 
 Doğrulayıcı ayrıca şunları reddeder: sonucu görüldükten sonra yazılan iptal (planlı saatin ±24 saati içinde oynanmış maçta, iptal
 başlamadan 2 saatten az önce ya da sonra yazılmışsa; `E-IPTAL`; maçtan önce yazılmış iptal geçer); sürüm açılışından önce yazılmış
@@ -86,8 +87,54 @@ tablodaki kuralıyla denetlenir (0–3 seçim, aday bandı, grup başına bir, s
 Ölçüm tablosunu ve bakış z değerlerini **türetmez**; onları uygulama deposundaki `kayit-yeniden.yml` her gün açık kayıttan uygulama
 koduyla yeniden üretir ve karşılaştırır. Uygulama kodu özel olduğu için bu yeniden üretimi yalnız sahip yapabilir.
 
-**Derlem** (`dogrula/derlem/`): sabit, yapay üç kayıt (tek sürüm; iki sürüm, biri kapısı bitmiş ve H2 sürüyor; eşli kıyası olmayan,
-kapısı bitmiş ve yazmayı sürdüren tek sürüm) ve kurcalama listeleri. Kırmızı vakalar (yabancı koşu kimliği, sonuçtan sonra iptal,
+**Sürüm özetleri ve koşu bağı** (`ozet.json`, `liste-ozet.json`; `E-KOSU-BAG`): yazan durumdaki (açık ya da kapısı bitmiş) sürümün
+özetleri her koşuda yeniden yazılabilir, o koşuda yeni satırı olmasa da (sessiz koşu: penceresinde maç olmayan, yeni sonuç gelmeyen
+gün). Değişen özet o koşunun kimliğini (`son_kosu_run_id`) ve koşu aralığında bir `son_kosu` taşımalıdır. Açılmamış ya da kapalı
+sürümün özetleri değişmez. Önceki kural ("bu koşuda satır yazmayan sürümün özeti değişmez") gevşetildi. Neden izinli: spec
+(2026-12-21 §liste-ozet) liste özetini "her koşuda baştan üretilir" diye tanımlar, `son_kosu` son başarılı koşudur, site bayatlığı
+bugünün işlem gününü özette arayarak anlar. Eski kural sessiz günde ya yanlış kırmızı verir (hiçbir şey yazılmaz) ya da yazıcıyı
+bayat özete zorlardı. Eski kural yalnız sessiz koşuyu koruyordu: sürüm satır yazdığında ya da ortak dosyalardan biri değiştiğinde
+aynı özet değişikliği zaten geçiyordu. Yeni sahtecilik sınıfı açılmaz. Derlemdeki tek etkilenen vaka, sessiz koşunun yeşil vakasıdır
+(yeni; eski doğrulayıcı onu `E-KOSU-BAG` ile reddederdi). Kırmızı vakaların hiçbiri gevşemedi.
+
+**Liste özetinin tamlığı** (`E-LISTE-OZETI`): her günün `maclar` dizisi, o işlem gününün, listenin yazıldığı koşuya kadarki satırlarda
+ölçülen ve liste anında geçerli `hesap` satırlarını taşır; listedeki her maç satırla bayt bayt aynıdır (seçim + kopya). Tek meşru istisna
+öne çekilen maçtır: satırdan sonra öne çekilen ve yeni saati satırın yazılışından 2 saatten az sonraya düşen maç yazıcıda `gecersiz`
+olur (spec 2026-12-21), o günün `kaydi_olmayan` listesine ve `dusen.gecersiz` sayısına girer. Güncel saat kayıtta yoktur. Bu yüzden
+doğrulayıcı listede olmayan beklenen maçı yalnız o günün `kaydi_olmayan` listesindeyse kabul eder. Ayrıca `kaydi_olmayan`'daki her
+kimliğin sınıfını kayıttan türetir (yazıcının kuralı: ölçülen satırı `hesap` → `gecersiz`, `hesapsiz` → `hesapsiz`, satırı yok ya da son
+satırı iptal → `satirsiz`) ve `dusen`'in üç sayısıyla sınıf sınıf tam eşitlik arar. Böylece düşürülen maç listede de `kaydi_olmayan`'da da
+yoksa, `satirsiz` ya da `hesapsiz` sayısı artırılarak gizlenmişse, ya da satırsız bir maç `gecersiz` diye yeniden etiketlenmişse
+reddedilir; günde başka nedenle geçersiz satır (ör. tanığı `run_attempt=2` ya da `event=push` gösteren koşu) olması bu kuralı gevşetmez.
+**Bilinen sınır:** geçerli bir maçın listeden çıkarılıp `kaydi_olmayan`'a konması ve `dusen.gecersiz`'in 1 artırılması (gizleme ile
+`gecersiz +1`) doğrulanamaz: o maçın sınıfı kayıttan zaten `gecersiz` türer, öne çekildiğini gösteren güncel saat kayıtta yoktur. `saat-belirsiz` maçın tarihi gün başı yer tutucusudur; yazıcı onu güncel saat saymaz.
+
+**Liste anı tanıkları:** liste satırı ve liste özeti, yazıldıkları koşuda bilinen tanıklarla denetlenir (`tanik_run_id` listenin
+koşusundan küçük olanlar; bakış ve ölçüm kesitiyle aynı kural). Geçici geçerlilik bir "liste anı" kuralıdır (spec 2026-12-21 §2.4):
+sonradan gelen tanık (ör. koşunun kendi `yaz` işinin ya da sonraki bir koşunun yazdığı, koşulları sağlamayan tanık) o koşunun
+satırlarını yalnız ölçümden düşürür; o anda
+doğru yazılmış listeyi geriye dönük kırmızıya çevirmez. Liste anında bilinen bir tanığa göre geçersiz satırı listeye koymak reddedilir.
+
+**Neyi kim doğrular** (koşu kimliği ve zamanı doğru tutulmuş elle değişiklik):
+- `ozet.json` sayıları (ör. gerçekleşen sayısı, ortalama fark): doğrulayıcı türetmez; uygulama deposundaki `kayit-yeniden.yml`
+  yeniden üretir (`E-OZET-FARKLI`).
+- `liste-ozet.json`'dan maç düşürmek: doğrulayıcının tamlık kuralı (`E-LISTE-OZETI`, aday ve kontrol kipinde). Düşürülen maçı
+  `kaydi_olmayan`'a koyup yalnız `dusen.gecersiz`'i 1 artırmak (gizleme ile `gecersiz +1`) yakalanmaz (yukarıdaki bilinen sınır);
+  başka bir `dusen` sayısını artırmak ya da sınıfları karıştırmak yakalanır.
+- `liste-ozet.json`'daki `geri_kiyas` sayıları: **doğrulanmaz.** Doğrulayıcı yalnız şemayı ve iç tutarlılığı (`a ≤ n`, `b ≤ n`, lig
+  sayısı) denetler. Geri kıyas betimseldir, kapı değildir. Hesabı koşu anındaki arşive bağlıdır; ne doğrulayıcı ne
+  `kayit-yeniden` yeniden üretebilir (spec 2026-12-21 §geri kıyas, bilinen sınır). Değiştirilmiş geri kıyas sayısı bugün hiçbir denetimde yakalanmaz.
+- İkinci denemenin satır yazmadığı: güvencesi iş akışı korumalarıdır (`hesapla` erken çıkışı, `yaz` iş koşulu ve ilk adımı, `yaz.mjs`
+  `E-KOSU`, aday doğrulamasında deneme denetimi). Tanık ilk denemeyi kaydettiği için kontrol kipi, satırı ikinci denemenin yazıp
+  yazmadığını kayıttan göremez.
+
+**Derlem** (`dogrula/derlem/`): sabit, yapay sekiz kayıt (tek sürüm; iki sürüm, biri kapısı bitmiş ve H2 sürüyor; eşli kıyası olmayan,
+kapısı bitmiş ve yazmayı sürdüren tek sürüm; tek sürümün son koşusundan 30 dk sonra sessiz koşu; son koşuda 30 sa ertelenen maç için
+yazıcının iptal satırı; son koşuda 24 sa öne çekilen, yazıcının `gecersiz` saydığı maç; sondan bir önceki koşusunun tanığı `run_attempt=2`, satırları `gecersiz` sayılan kayıt (`yaz.mjs` bugün böyle tanık yazmaz; doğrulayıcı yine de sınanır); aynısı, o koşu kendi gününün listesine kendi satırlarını koymuş) ve kurcalama listeleri. Kırmızı
+vakalar (yabancı koşu kimliği, sessiz koşuda özetin yabancı koşu kimliği, liste özetinden geçerli maç düşürme (sessiz ve tek kayıtta,
+aday ve kontrol kipinde), öne çekilen maçın ne listede ne `kaydi_olmayan`'da olması (sayılar tutsa bile), `dusen.gecersiz` sayısını aşması,
+geçerli maçın `satirsiz` ya da `hesapsiz` sayılarak gizlenmesi, satırsız maçın `gecersiz` diye yeniden etiketlenmesi, yeniden denenen koşunun liste satırının kurcalanması, liste anında bilinen
+`run_attempt=2` tanıklı satırın sonraki listeye konması, sonuçtan sonra iptal,
 bakış no tekrarı, satır silme, açılıştan önce satır, açık sürümün yazmaması, kapısı biten sürümün erken susması, kapısı bitende yeni
 kapı bakışı, iptal kümesi eşitsizliği, 0–3 dışı seçim, aday bandı dışı birinci seçim, geç bakış, kapalı sürümün yazması, hazırlık
 açılışı, açılmamış sürümün dosyası, açılış penceresinin aşılması ve mühürden önce açılış, raporda bant düşürme ve "az veri" etiketiyle
@@ -109,9 +156,20 @@ damgaları doğrulayamaz (koşucuda Bitcoin düğümü yok), doğrulanamayan say
     koşar: çeker, hesaplar, sayıları basar; adayı geçici klasörde bu deponun doğrulayıcısına denetletir (kuru+doğrula); artifact ve
     kayıt yazmaz. Kuru günler (C1b) geçince sahip `KAYIT_ACIK=true` yapar. `--kayit ../kayit` kayıt deposundaki .mjs'yi okuma
     anahtarlı işte çalıştırır; yeni yetki vermez.
+  - **Hazırlıktaki sürümün kuru günleri (DD-6 spec §5 adım 3; KV §2.4):** `KAYIT_ACIK=true` iken zamanlanmış koşular normal kipte
+    açık sürümü yazar, hazırlıktaki sürümü (v3) yalnız sayar: `surum=pazar-yuzdesi-v3 asama=hazirlik hesap=<n> hesapsiz=<n>` (v3 motoru
+    hata verirse `motor_hatasi=<n> E-BEKLENMEYEN`; v2-gol yine yazar). Bu koşular v3'ü doğrulayıcıdan geçirmez; spec'in üç
+    **kuru+doğrula** günü elle koşulur: Actions → `kaydet` → Run workflow → `kuru: true`, üç ayrı gün (biri 06:17, biri 18:17 civarı).
+    O koşu hiçbir dosya yazmaz (v2-gol de); zamanlanmış koşular yazmayı sürdürür. Gün yeşil: 8/8 `lig … durum=200`, 8/8 `onceki …`
+    satırı, `surum=pazar-yuzdesi-v3 asama=hazirlik (kuru açılış) hesap=<n>`, `TAMAM`, hiçbir `E-` kodu yok.
   - "Adayı kayda koy" dosya listesi doğrulayıcı tablosundan yazılır (ortak dosyalar + her sürümün dosyaları ve raporları).
   - `yaz` yalnız ilk denemede çalışır ("Re-run" adayı yazmaz). Doğrulayıcı adayın her yeni satırının bu koşunun kimliğini ve koşu
     başlangıcı ile şimdi arasında bir zamanı taşıdığını denetler.
+  - **Elle yeniden deneme** (spec 2026-12-21 §2.4): `run_attempt ≠ 1` hiçbir şey yazmaz — ne satır, ne tanık, ne damga. `hesapla`
+    aday üretmeden çıkar; "Re-run failed jobs" ile yeniden koşan `yaz` işi iş koşulunda atlanır, `yaz.mjs` de `E-KOSU` ile kırmızı biter.
+    Tanık (`yaz.mjs`), satırı yazan denemeyi kaydeder: koşunun son denemesini değil `actions/runs/<id>/attempts/1`'i okur. Böylece ilk
+    denemenin yazdığı satırlar, koşu sonradan yeniden denense de ölçümde geçerli kalır; ilk deneme tanığını yazamadan bittiyse satırlar
+    sonraki koşuda yine ilk denemenin bilgisiyle tanıklanır. Tanığı `run_attempt=2` gösteren satır ölçümde geçersizdir (kural aynı).
 - `kontrol.yml` (günlük, `kaydet` sonrası, `main`'e push): bütün kaydı doğrular, doğrulayıcının kendi özetini bu README ile karşılaştırır,
   son yeşil kontrolün commit'inin bugünkü `main`'in atası olduğunu denetler (geçmiş yeniden yazılmadı). Hiçbir dosyaya yazmaz.
 
