@@ -1,0 +1,80 @@
+# Kaydın sürekli denetimi (uygulama deposu spec 2026-12-21-ileriye-donuk-kayit §2.2, §2.9). Hiçbir dosyaya yazmaz; sonucu Actions
+# durumu olarak kalır ve `kaydet`'in `yaz` işi bir sonraki koşuda okur.
+name: kontrol
+
+on:
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_run:
+    workflows: [kaydet]
+    types: [completed]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: kontrol
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22.23.5'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: OTS istemcisi
+        run: |
+          python -m pip install --quiet --require-hashes --only-binary=:all: --no-deps -r requirements.txt 2>>"$RUNNER_TEMP/hata.log" || { echo "E-PIP"; exit 1; }
+      - name: Doğrulayıcı modüllerinin özetleri README'deki değerlerle aynı
+        run: |
+          for f in dogrula/*.mjs; do
+            ad="$(basename "$f")"
+            beklenen="$(grep -F "${ad} SHA-256: " README.md | grep -oE '[0-9a-f]{64}')"
+            gercek="$(sha256sum "$f" | cut -d' ' -f1)"
+            [ -n "$beklenen" ] && [ "$beklenen" = "$gercek" ] || { echo "E-DOGRULAYICI"; exit 1; }
+          done
+      - name: Zincir, şema, tanık, liste türetimi (kayıt başlamadıysa BOS)
+        run: node dogrula/dogrula.mjs kontrol . 2>>"$RUNNER_TEMP/hata.log"
+      - name: Geçmiş yeniden yazılmadı (son yeşil kontrolün commit'i bugünkünün atası)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          onceki="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/kontrol.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].head_sha // empty' 2>>"$RUNNER_TEMP/hata.log")"
+          if [ -n "$onceki" ]; then git merge-base --is-ancestor "$onceki" HEAD 2>>"$RUNNER_TEMP/hata.log" || { echo "E-GECMIS"; exit 1; }; fi
+      - name: OTS damgaları (sınırlı; Bitcoin düğümü yok)
+        # `ots verify` blok başlığını yerel Bitcoin düğümünden okur; koşucuda düğüm yoktur. Bu adım damgaları DOĞRULADIĞINI
+        # SÖYLEMEZ: doğrulanamayan sayısını açıkça basar ve uyarı bırakır. Blok başlığını gezginden okuyan doğrulama bakış
+        # okuyucusuyla (ayrı modül, 300. maçtan önce) gelecektir.
+        run: |
+          n=0; d=0
+          for f in damga/*.json.ots; do
+            [ -e "$f" ] || continue
+            n=$((n+1))
+            if ots verify "$f" >/dev/null 2>>"$RUNNER_TEMP/hata.log"; then d=$((d+1)); fi
+          done
+          echo "ots=${n} dogrulanan=${d} dogrulanamadi=$((n-d))"
+          if [ "$n" -gt "$d" ]; then echo "::warning::OTS damgası doğrulanamadı: $((n-d)) / ${n} (koşucuda Bitcoin düğümü yok; damga dosyaları duruyor)"; fi
+      - name: Hata bildirimi (açık Issue varsa ona yorum; tekil başlık)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASLIK: kontrol kırmızı
+        run: |
+          govde="Kontrol koşusu ${GITHUB_RUN_ID} başarısız. Ayrıntı koşu logundaki sabit kodda."
+          no="$(gh issue list --repo "$GITHUB_REPOSITORY" --app github-actions --state open --limit 100 --json number,title --jq 'map(select(.title == $ENV.BASLIK))[0].number // empty' 2>/dev/null)"
+          if [ -n "$no" ]; then gh issue comment "$no" --repo "$GITHUB_REPOSITORY" --body "$govde" >/dev/null 2>&1 || true
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$BASLIK" --body "$govde" >/dev/null 2>&1 || true; fi
